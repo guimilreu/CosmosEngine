@@ -1,0 +1,9 @@
+[package]
+name = "cosmos_animation"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+glam = "0.30"

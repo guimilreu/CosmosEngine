@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = ["crates/render", "crates/animation", "crates/assets", "crates/physics"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+publish = false
+
+[profile.dev.package.cosmos_physics]
+opt-level = 2

@@ -1,0 +1,27 @@
+[package]
+name = "cosmos_render"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# Conferências que cada jogo roda sobre o próprio mundo, nos testes dele.
+checks = []
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+glam = "0.30"
+png = "0.18"
+pollster = "0.4"
+cosmos_animation = { path = "../animation" }
+cosmos_assets = { path = "../assets", default-features = false }
+wgpu = { version = "27", default-features = false, features = ["std", "metal", "dx12", "wgsl"] }
+
+# A mesma versão que o wgpu-hal já traz, para falar com o MetalFX.
+[target.'cfg(target_os = "macos")'.dependencies]
+metal = { version = "0.32", default-features = false }
+
+# Os testes daqui também conferem o que os jogos chamam.
+[dev-dependencies]
+cosmos_render = { path = ".", features = ["checks"] }

@@ -1,0 +1,37 @@
+[package]
+name = "cosmos_assets"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+default = ["convert"]
+# Bibliotecas de importação só existem no conversor offline. O jogo depende
+# deste crate com default-features = false e não carrega nenhuma delas.
+convert = ["dep:gltf", "dep:meshopt", "dep:ufbx"]
+
+[[bin]]
+name = "cosmos_convert"
+required-features = ["convert"]
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+glam = "0.30"
+gltf = { version = "=1.4.1", optional = true, features = [
+    "KHR_materials_emissive_strength",
+    "KHR_materials_ior",
+    "KHR_materials_pbrSpecularGlossiness",
+    "KHR_materials_specular",
+    "KHR_materials_unlit",
+    "KHR_texture_transform",
+    "extras",
+] }
+meshopt = { version = "=0.7.0", optional = true }
+cosmos_animation = { path = "../animation" }
+ufbx = { version = "=0.11.8", optional = true }
+
+[dev-dependencies]
+png = "0.18"
+pollster = "0.4"
+wgpu = { version = "27", default-features = false, features = ["std", "metal", "dx12", "wgsl"] }
